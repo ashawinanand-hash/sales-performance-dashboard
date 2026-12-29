@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sales Performance Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+*{box-sizing:border-box} body{font-family:'Segoe UI',system-ui,sans-serif;margin:0;background:#f4f6f9;color:#222}
+header{background:linear-gradient(135deg,#1F4E79,#2A9D8F);color:#fff;padding:28px 20px;text-align:center}
+header h1{margin:0;font-size:30px} header p{margin:8px 0 0;opacity:.9}
+main{max-width:1180px;margin:0 auto;padding:20px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:20px}
+.card{background:#fff;border-radius:12px;padding:18px;box-shadow:0 2px 8px rgba(0,0,0,.08);text-align:center;border-top:4px solid #2A9D8F}
+.card .label{font-size:12px;color:#666;text-transform:uppercase;letter-spacing:.5px}
+.card .value{font-size:24px;font-weight:700;color:#1F4E79;margin-top:6px}
+.card .sub{font-size:12px;color:#888;margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px}
+.panel{background:#fff;border-radius:12px;padding:18px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.panel h2{margin:0 0 12px;font-size:16px;color:#1F4E79}
+.wide{grid-column:1/-1}
+footer{text-align:center;color:#777;font-size:13px;padding:22px}
+table{width:100%;border-collapse:collapse;font-size:14px} th,td{padding:8px;border-bottom:1px solid #eee;text-align:left}
+th{color:#1F4E79}
+</style>
+</head>
+<body>
+<header>
+<h1>Sales Performance Dashboard</h1>
+<p>Retail sales analytics by region, category and product &bull; 2023&ndash;2025 &bull; Synthetic dataset (5,000 orders)</p>
+</header>
+<main>
+<section class="kpis">
+<div class="card"><div class="label">Total Sales</div><div class="value">₹18.43 Cr</div><div class="sub">₹184,346,419</div></div>
+<div class="card"><div class="label">Total Orders</div><div class="value">5,000</div><div class="sub">11,855 units sold</div></div>
+<div class="card"><div class="label">Total Profit</div><div class="value">₹3.17 Cr</div><div class="sub">17.21% margin</div></div>
+<div class="card"><div class="label">Avg Order Value</div><div class="value">₹36,869</div><div class="sub">per order</div></div>
+<div class="card"><div class="label">Top Region</div><div class="value">West</div><div class="sub">₹4.87 Cr sales</div></div>
+<div class="card"><div class="label">Top Category</div><div class="value">Electronics</div><div class="sub">₹11.47 Cr sales</div></div>
+</section>
+<section class="grid">
+<div class="panel wide"><h2>Monthly Sales Trend (₹ crore)</h2><canvas id="trend"></canvas></div>
+<div class="panel"><h2>Sales by Region (₹ crore)</h2><canvas id="region"></canvas></div>
+<div class="panel"><h2>Sales by Category (₹ crore)</h2><canvas id="category"></canvas></div>
+<div class="panel"><h2>Top 5 Products by Sales (₹ crore)</h2><canvas id="products"></canvas></div>
+<div class="panel"><h2>Yearly Sales Summary</h2>
+<table><tr><th>Year</th><th>Sales</th></tr>
+<tr><td>2023</td><td>₹5.98 Cr</td></tr>
+<tr><td>2024</td><td>₹6.24 Cr</td></tr>
+<tr><td>2025</td><td>₹6.21 Cr</td></tr>
+</table>
+<p style="font-size:13px;color:#666">Top product: <strong>Laptop</strong> (₹6.88 Cr). Full KPIs are in <code>reports/kpis.json</code>, computed by <code>src/analysis.py</code> from <code>data/sales_data.csv</code>.</p>
+</div>
+</section>
+</main>
+<footer>Sales Performance Dashboard &bull; Ashwin, ABES B.Tech 2nd Year (Data Analytics) &bull; Synthetic data for academic demonstration</footer>
+<script>
+const navy='#1F4E79', teal='#2A9D8F', orange='#E76F51';
+new Chart(document.getElementById('trend'),{type:'line',data:{labels:["2023-01", "2023-02", "2023-03", "2023-04", "2023-05", "2023-06", "2023-07", "2023-08", "2023-09", "2023-10", "2023-11", "2023-12", "2024-01", "2024-02", "2024-03", "2024-04", "2024-05", "2024-06", "2024-07", "2024-08", "2024-09", "2024-10", "2024-11", "2024-12", "2025-01", "2025-02", "2025-03", "2025-04", "2025-05", "2025-06", "2025-07", "2025-08", "2025-09", "2025-10", "2025-11", "2025-12"],datasets:[{label:'Sales (₹ Cr)',data:[0.441, 0.466, 0.575, 0.525, 0.499, 0.43, 0.639, 0.503, 0.557, 0.533, 0.4, 0.419, 0.51, 0.453, 0.581, 0.484, 0.57, 0.508, 0.525, 0.604, 0.47, 0.512, 0.563, 0.463, 0.416, 0.556, 0.697, 0.604, 0.615, 0.282, 0.653, 0.474, 0.329, 0.541, 0.55, 0.491],borderColor:navy,backgroundColor:'rgba(42,157,143,.15)',fill:true,tension:.3,pointRadius:2}]},options:{responsive:true,plugins:{legend:{display:false}}}});
+new Chart(document.getElementById('region'),{type:'bar',data:{labels:["West", "North", "South", "East", "Central"],datasets:[{label:'Sales (₹ Cr)',data:[4.871, 4.404, 3.999, 2.978, 2.182],backgroundColor:navy}]},options:{responsive:true,plugins:{legend:{display:false}}}});
+new Chart(document.getElementById('category'),{type:'doughnut',data:{labels:["Electronics", "Furniture", "Home & Kitchen", "Clothing"],datasets:[{data:[11.468, 4.02, 1.881, 1.066],backgroundColor:[navy,teal,orange,'#F4A261']}]},options:{responsive:true}});
+new Chart(document.getElementById('products'),{type:'bar',data:{labels:["Laptop", "Smartphone", "Sofa", "Smartwatch", "Desk"],datasets:[{label:'Sales (₹ Cr)',data:[6.877, 3.059, 2.159, 1.053, 0.832],backgroundColor:teal}]},options:{indexAxis:'y',responsive:true,plugins:{legend:{display:false}}}});
+</script>
+</body>
+</html>
